@@ -2,7 +2,10 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
+from app.models.client import Client
+from app.models.quote import Quote
 
 from app.database.session import get_db
 from app.models.client import ClientStatus
@@ -56,3 +59,30 @@ def update_client_endpoint(client_id: uuid.UUID, payload: ClientUpdate, db: DbSe
         return ClientRead.model_validate(update_client(db, client, payload))
     except ConflictError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+
+
+@router.get("/{client_id}/quote-count")
+def client_quote_count(client_id: uuid.UUID, db: DbSession) -> dict[str, int]:
+    if db.get(Client, client_id) is None:
+        raise HTTPException(status_code=404, detail="Cliente no encontrado.")
+    return {"count": db.scalar(select(func.count()).select_from(Quote).where(Quote.client_id == client_id)) or 0}
+
+
+@router.delete("/{client_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_client_endpoint(client_id: uuid.UUID, db: DbSession, replacement_id: uuid.UUID | None = None):
+    ids = sorted({client_id, *([replacement_id] if replacement_id else [])})
+    locked = {c.id: c for c in db.scalars(select(Client).where(Client.id.in_(ids)).order_by(Client.id).with_for_update()).all()}
+    client = locked.get(client_id)
+    if client is None:
+        raise HTTPException(status_code=404, detail="Cliente no encontrado.")
+    if replacement_id == client_id:
+        raise HTTPException(status_code=400, detail="Selecciona otro cliente para reasignar.")
+    if replacement_id and replacement_id not in locked:
+        raise HTTPException(status_code=404, detail="Cliente de destino no encontrado.")
+    count = db.scalar(select(func.count()).select_from(Quote).where(Quote.client_id == client_id)) or 0
+    if count and not replacement_id:
+        raise HTTPException(status_code=409, detail="El cliente tiene cotizaciones; selecciona otro cliente para conservarlas.")
+    if replacement_id:
+        db.execute(update(Quote).where(Quote.client_id == client_id).values(client_id=replacement_id))
+    db.delete(client)
+    db.commit()

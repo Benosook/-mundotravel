@@ -1,10 +1,9 @@
-import { RotateCcw, Search } from 'lucide-react'
+import { ClearFiltersButton } from '../ui/ClearFiltersButton'
+import { Search } from 'lucide-react'
 import type { DepartureFiltersValue, DepartureStatus } from '../../types/departure'
 
 type Props = {
   value: DepartureFiltersValue
-  branches: string[]
-  sellers: string[]
   clients: string[]
   onChange: (field: keyof DepartureFiltersValue, value: string) => void
   onClear: () => void
@@ -16,7 +15,7 @@ const statuses: Array<{ value: DepartureStatus; label: string }> = [
   { value: 'cancelled', label: 'Cancelado' }, { value: 'completed', label: 'Completado' },
 ]
 
-export function DepartureFilters({ value, branches, sellers, clients, onChange, onClear }: Props) {
+export function DepartureFilters({ value, clients, onChange, onClear }: Props) {
   return (
     <section aria-label="Filtros de próximas salidas" className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/3">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -28,12 +27,6 @@ export function DepartureFilters({ value, branches, sellers, clients, onChange, 
         <label className="text-xs font-semibold text-slate-600">Cliente
           <select value={value.client} onChange={(event) => onChange('client', event.target.value)} className={inputClass}><option value="">Todos</option>{clients.map((client) => <option key={client}>{client}</option>)}</select>
         </label>
-        <label className="text-xs font-semibold text-slate-600">Sucursal
-          <select value={value.branch} onChange={(event) => onChange('branch', event.target.value)} className={inputClass}><option value="">Todas</option>{branches.map((branch) => <option key={branch}>{branch}</option>)}</select>
-        </label>
-        <label className="text-xs font-semibold text-slate-600">Vendedor
-          <select value={value.seller} onChange={(event) => onChange('seller', event.target.value)} className={inputClass}><option value="">Todos</option>{sellers.map((seller) => <option key={seller}>{seller}</option>)}</select>
-        </label>
         <label className="text-xs font-semibold text-slate-600">Estado
           <select value={value.status} onChange={(event) => onChange('status', event.target.value)} className={inputClass}><option value="">Todos</option>{statuses.map((status) => <option key={status.value} value={status.value}>{status.label}</option>)}</select>
         </label>
@@ -43,7 +36,7 @@ export function DepartureFilters({ value, branches, sellers, clients, onChange, 
         <label className="text-xs font-semibold text-slate-600">Fecha hasta
           <input type="date" value={value.dateTo} onChange={(event) => onChange('dateTo', event.target.value)} className={inputClass} />
         </label>
-        <div className="flex items-end md:col-start-2 xl:col-start-4"><button type="button" onClick={onClear} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"><RotateCcw size={16} aria-hidden="true" /> Limpiar filtros</button></div>
+        <div className="flex items-end justify-end xl:col-span-2"><ClearFiltersButton onClick={onClear} /></div>
       </div>
     </section>
   )

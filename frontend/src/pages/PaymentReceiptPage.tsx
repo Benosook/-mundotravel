@@ -1,4 +1,5 @@
-import { ArrowLeft, Compass, Printer } from 'lucide-react'
+import logo from '../assets/logo.png'
+import { ArrowLeft, Printer } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { DocumentServices } from '../components/quotes/document/DocumentServices'
@@ -29,7 +30,7 @@ export function PaymentReceiptPage() {
 
   return <div className="payment-receipt-screen -mx-8 -my-8 bg-slate-200 px-8 py-6"><div className="document-actions mx-auto mb-4 flex max-w-[210mm] justify-between"><Link to="/pagos" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600"><ArrowLeft size={16} /> Volver a pagos</Link><button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"><Printer size={16} /> Imprimir / Guardar PDF</button></div>
     <article className="document-page document-contract payment-receipt print-document">
-      <header className="contract-header"><div className="document-brand"><div className="document-brand-mark"><Compass size={24} /></div><div><p><span>+</span>MundoTravel</p><small>Comprobante de pago</small></div></div><div className="contract-agency"><strong>+MundoTravel</strong><span>Agencia de viajes</span><span>{quote.branch}</span></div><div className="contract-meta"><strong>Abono {payment.id}</strong><span>{formatDate(payment.date)}</span><span>{quote.holderName}</span></div></header>
+      <header className="contract-header"><div className="contract-identity"><div className="document-brand"><img src={logo} alt="Más Mundo Travel" className="document-logo" /></div><div className="contract-agency"><strong>Más Mundo Travel</strong><span>José María Morelos y Pavón #315 local C, Cabecera Municipal, Apodaca Centro, N.L.</span></div></div><div className="contract-meta"><strong>Comprobante de abono</strong><span>{formatDate(payment.date)}</span><span>{quote.holderName}</span></div></header>
       <section className="contract-route"><span>Usuario: <strong>{payment.userName}</strong></span><span>Paquete: <strong>{quote.folio}</strong></span><span>Destino: <strong>{quote.destination}</strong></span></section>
       <DocumentServices services={quote.services} />
       <section className="document-section"><table className="document-services-table"><thead><tr><th>Forma de pago</th><th>Fecha</th><th>Usuario</th><th>Estado</th><th>Comentario / Monto</th></tr></thead><tbody><tr><td>{typeLabels[payment.paymentType]}</td><td>{formatDate(payment.date)}</td><td>{payment.userName}</td><td>{statusLabels[payment.status]}</td><td>{payment.comment || 'Abono registrado'} · <strong>{formatCurrency(payment.amount)} MXN</strong></td></tr></tbody></table></section>
@@ -54,7 +55,7 @@ export function PaymentReceiptPage() {
         <li><strong>Documentos para vuelos internacionales:</strong> pasaporte con más de seis meses de vigencia y visas requeridas por el destino. La agencia no se responsabiliza por rechazo de visa o negación de entrada al país.</li>
       </ul></div></section>
       <section className="contract-important"><h3>Puntos importantes</h3><ul><li><strong>Confirmar información:</strong> ruta, aerolínea, horarios, régimen de hotel, tipo de habitación y demás información del paquete.</li><li><strong>Datos personales:</strong> proporcionar datos verídicos y cotejar nombres y fechas de nacimiento con la identificación presentada.</li><li><strong>Información errónea:</strong> puede generar modificaciones, incrementos de tarifa, penalidades o pérdida del servicio.</li><li><strong>Eventualidades:</strong> deben reportarse de inmediato mediante los números de emergencia; la agencia se exime de eventualidades no reportadas en tiempo y forma.</li></ul></section>
-      <section className="contract-signature"><div><strong>{quote.holderName}</strong><span>Recibí y acepto este comprobante</span></div></section><footer className="document-footer"><span>+MundoTravel · Comprobante de pago</span><span>{payment.id}</span><span>1 / 1</span></footer>
+      <section className="contract-signature"><div><strong>{quote.holderName}</strong><span>Recibí y acepto este comprobante</span></div></section><footer className="document-footer"><span>Más Mundo Travel · Comprobante de pago</span><span>{payment.id}</span><span>1 / 1</span></footer>
     </article>
   </div>
 }

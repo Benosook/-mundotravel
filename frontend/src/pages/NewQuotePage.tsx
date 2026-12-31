@@ -118,7 +118,7 @@ export function NewQuotePage() {
   return <div className="mx-auto w-full max-w-[1600px]">
     <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="min-w-0 space-y-4">
-        <QuoteSetupPanel value={info} errors={errors} clients={clients} passengers={passengers} onChange={changeInfo} onPassengersChange={setPassengers} onNewClient={() => setClientModalOpen(true)} />
+        <QuoteSetupPanel value={info} errors={errors} clients={clients} sellerName={user?.name || 'Sin usuario registrado'} passengers={passengers} onChange={changeInfo} onPassengersChange={setPassengers} onNewClient={() => setClientModalOpen(true)} />
         <ServiceSelector selectedType={selectedType} onSelect={setSelectedType} onOpenHotel={() => setHotelOpen(true)} onOpenTour={() => setTourOpen(true)} onOpenTransport={() => setTransportOpen(true)} onOpenFlight={() => setFlightOpen(true)} />
       </div>
       <QuoteSummary services={services} holderName={clients.find((client) => client.id === info.holder)?.fullName} passengers={passengers} netTotal={totals.net} publicTotal={totals.public} margin={totals.public - totals.net} isSaved={false} isSaving={saving} saveError={saveError} onRemoveService={(id) => setServices((current) => current.filter((service) => service.id !== id))} onCancel={() => navigate('/cotizaciones')} onSave={() => void save()} />

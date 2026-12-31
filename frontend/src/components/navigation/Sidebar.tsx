@@ -1,3 +1,4 @@
+import logo from '../../assets/logo.png'
 import {
   CalendarDays,
   CircleDollarSign,
@@ -26,9 +27,7 @@ export function Sidebar({ open = false, onNavigate }: { open?: boolean; onNaviga
   return (
     <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 max-w-[85vw] flex-col bg-navy-950 text-white shadow-xl transition-transform duration-200 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
       <div className="flex h-18 items-center justify-between border-b border-white/10 px-5 sm:px-6">
-        <span className="text-xl font-bold tracking-tight">
-          <span className="text-blue-400">+</span>MundoTravel
-        </span>
+        <img src={logo} alt="Más Mundo Travel" className="h-14 w-28 rounded-md bg-white object-contain" />
         <button type="button" onClick={onNavigate} aria-label="Cerrar menú" className="grid size-11 place-items-center rounded-lg text-slate-300 hover:bg-white/10 lg:hidden"><X size={20}/></button>
       </div>
 

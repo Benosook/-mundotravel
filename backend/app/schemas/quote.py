@@ -124,6 +124,7 @@ class QuoteRead(BaseModel):
 
 
 class QuoteListItem(BaseModel):
+    destination: str | None = None
     id: uuid.UUID
     folio: str
     client_id: uuid.UUID

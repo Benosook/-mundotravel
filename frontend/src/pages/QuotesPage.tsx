@@ -24,7 +24,7 @@ export function QuotesPage() {
       <div><p className="mb-1 text-xs font-semibold uppercase tracking-wider text-blue-600">Cotizaciones</p><h1 className="m-0 text-2xl font-bold text-slate-900">Historial de cotizaciones</h1><p className="mb-0 mt-2 text-sm text-slate-500">Consulta y da seguimiento a las cotizaciones creadas.</p></div>
       <Link to="/cotizaciones/nueva" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white"><CirclePlus size={17} /> Nueva cotización</Link>
     </header>
-    <QuoteFilters value={filters} branches={[...(filters.branch ? [filters.branch] : [])]} sellers={[...(filters.seller ? [filters.seller] : [])]} onChange={(field, value) => setFilters((current) => ({ ...current, [field]: value }))} onClear={clear} />
+    <QuoteFilters value={filters} onChange={(field, value) => setFilters((current) => ({ ...current, [field]: value }))} onClear={clear} />
     {loading ? <LoadingState label="Cargando cotizaciones…" /> : error ? <ErrorState message={error} onRetry={() => void load()} /> : <QuotesTable quotes={quotes} onClearFilters={clear} />}
   </div>
 }

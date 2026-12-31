@@ -20,6 +20,7 @@ DbSession = Annotated[Session, Depends(get_db)]
 
 def _list_item(quote: Quote) -> QuoteListItem:
     return QuoteListItem(
+        destination=next((service.destination for service in [*quote.transport_services, *quote.flight_services]), None),
         id=quote.id,
         folio=quote.folio,
         client_id=quote.client_id,

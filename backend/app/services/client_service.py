@@ -1,6 +1,6 @@
 import uuid
 
-from sqlalchemy import Select, or_, select
+from sqlalchemy import Select, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -39,6 +39,7 @@ def list_clients(
         statement = statement.where(
             or_(
                 Client.first_name.ilike(pattern),
+                func.concat(Client.first_name, " ", Client.last_name).ilike(pattern),
                 Client.last_name.ilike(pattern),
                 Client.phone.ilike(pattern),
                 Client.email.ilike(pattern),

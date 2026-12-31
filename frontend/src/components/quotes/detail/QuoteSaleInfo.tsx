@@ -1,11 +1,11 @@
 import type { QuoteDetail } from '../../../types/quote'
 import { formatDate } from '../../../utils/date'
 
-type Props = Pick<QuoteDetail, 'sellerName' | 'branch' | 'saleDate' | 'paymentLimitDate' | 'settlementDate' | 'departureDate' | 'returnDate'>
+type Props = Pick<QuoteDetail, 'sellerName' | 'saleDate' | 'paymentLimitDate' | 'settlementDate' | 'departureDate' | 'returnDate'>
 
 export function QuoteSaleInfo(props: Props) {
   const items = [
-    ['Vendedor', props.sellerName], ['Sucursal', props.branch], ['Fecha de venta', formatDate(props.saleDate)],
+    ['Vendedora', props.sellerName], ['Fecha de venta', formatDate(props.saleDate)],
     ['Límite de pago', formatDate(props.paymentLimitDate)],
     ...(props.settlementDate ? [['Fecha de liquidación', formatDate(props.settlementDate)]] : []),
     ['Fecha de salida', formatDate(props.departureDate)], ['Fecha de regreso', formatDate(props.returnDate)],

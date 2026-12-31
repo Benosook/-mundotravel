@@ -261,3 +261,8 @@ Ejecuta `python -m scripts.seed_dev`. El seed crea o actualiza a la usuaria conf
 Inicia sesión con `POST /api/v1/auth/login` enviando `email` y `password`. `GET /api/v1/auth/me` devuelve el usuario del Bearer token. En `/docs`, usa **Authorize** y pega el token obtenido en login.
 
 Clientes, cotizaciones, servicios, pasajeros, pagos y anticipos requieren autenticación; health permanece público. Al crear una cotización, `seller_id` se toma exclusivamente del usuario autenticado. El API rechaza un `seller_id` enviado en el cuerpo y el vendedor tampoco puede modificarse mediante PATCH.
+
+
+### Migracion de folios cortos
+
+Antes de aplicar la revision 20261230_03, detenga todas las escrituras y procesos de la aplicacion, haga un respaldo de PostgreSQL y pruebe la migracion en una copia. Ejecute alembic upgrade head antes de iniciar la nueva version del backend. La migracion conserva el numero de cada folio: MT-2026-000005 pasa a 005. Se detiene antes de cambiar datos si hay formatos no reconocidos o numeros repetidos entre anos. La tabla quote_folio_migration_20261230 conserva el folio anterior y el numero. Los IDs y sus relaciones permanecen iguales. Reinicie todos los procesos con el nuevo codigo. Los documentos ya descargados no se modifican. No hay reversion automatica: restaure el respaldo para deshacer la migracion.

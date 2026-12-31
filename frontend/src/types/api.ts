@@ -17,7 +17,7 @@ export type ApiPaymentSchedule = { id: string; quote_id: string; installment_num
 export type ApiPassenger = { id: string; quote_id: string; name: string; age: number; passenger_type: 'adult' | 'minor'; created_at: string; updated_at: string }
 
 export type ApiQuoteListItem = {
-  id: string; folio: string; client_id: string; client_name: string; seller_id: string | null; seller_name: string | null
+  id: string; folio: string; destination: string | null; client_id: string; client_name: string; seller_id: string | null; seller_name: string | null
   branch_id: string; branch_name: string; status: QuoteStatus; sale_date: string | null; departure_date: string | null
   return_date: string | null; currency: string; public_price: ApiMoney; net_price: ApiMoney; total_paid: ApiMoney
   remaining_balance: ApiMoney; created_at: string

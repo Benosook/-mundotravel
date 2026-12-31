@@ -1,20 +1,19 @@
-import { ArrowLeft, Compass, Printer } from 'lucide-react'
+import logo from '../assets/logo.png'
+import { ArrowLeft, Printer } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { DocumentServices } from '../components/quotes/document/DocumentServices'
 import { ErrorState, LoadingState } from '../components/ui/AsyncState'
 import { mapQuoteDetail } from '../services/mappers'
 import { quotesApi } from '../services/quotesApi'
-import type { PaymentScheduleStatus, QuoteDetail } from '../types/quote'
+import type { QuoteDetail } from '../types/quote'
 import { formatCurrency } from '../utils/currency'
 import { formatDate } from '../utils/date'
 import { getQuotePeopleCount } from '../utils/passengers'
 
-const paymentStatuses: Record<PaymentScheduleStatus, string> = { pending: 'Pendiente', paid: 'Pagado', overdue: 'Vencido' }
-const installmentNames = ['PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO', 'SEXTO']
 
 function DocumentBrand() {
-  return <div className="document-brand"><div className="document-brand-mark"><Compass size={25} strokeWidth={1.7} aria-hidden="true" /></div><div><p><span>+</span>MundoTravel</p><small>Tu viaje comienza aquí</small></div></div>
+  return <div className="document-brand"><img src={logo} alt="Más Mundo Travel" className="document-logo" /></div>
 }
 
 export function QuoteDocumentPage() {
@@ -27,7 +26,7 @@ export function QuoteDocumentPage() {
   if (error) return <ErrorState message={error} />
   if (!quote) return <section className="rounded-xl border border-slate-200 bg-white px-8 py-20 text-center shadow-sm shadow-slate-900/3"><h1 className="m-0 text-2xl font-bold text-slate-900">Documento no disponible</h1><p className="mb-0 mt-2 text-sm text-slate-500">No encontramos información para generar este documento.</p><Link to="/cotizaciones" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"><ArrowLeft size={16} aria-hidden="true" /> Volver a cotizaciones</Link></section>
 
-  const generatedAt = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date())
+  const generatedAt = formatDate(new Date().toISOString())
   const peopleCount = getQuotePeopleCount(quote.holderName, quote.passengers)
 
   return <div className="quote-document-screen -mx-4 -my-5 overflow-x-auto bg-slate-200 px-4 py-5 sm:-mx-6 sm:-my-6 sm:px-6 lg:-mx-8 lg:-my-8 lg:px-8 lg:py-6">
@@ -35,12 +34,12 @@ export function QuoteDocumentPage() {
 
     <article className="document-page document-contract print-document">
       <header className="contract-header print-block">
-        <DocumentBrand />
-        <div className="contract-agency"><strong>+MundoTravel</strong><span>Agencia de viajes</span><span>{quote.branch}</span><span>Atención personalizada</span></div>
+        <div className="contract-identity"><DocumentBrand />
+        <div className="contract-agency"><strong>Más Mundo Travel</strong><span>José María Morelos y Pavón #315 local C, Cabecera Municipal, Apodaca Centro, N.L.</span></div></div>
         <div className="contract-meta"><strong>Paquete {quote.folio}</strong><span>{generatedAt}</span><span>{quote.holderName}</span></div>
       </header>
 
-      <div className="contract-route print-block"><span>Asesor: <strong>{quote.sellerName}</strong></span><span>De: <strong>Origen registrado</strong></span><span>A: <strong>{quote.destination}</strong></span></div>
+      <div className="contract-route print-block"><span>Vendedora: <strong>{quote.sellerName}</strong></span><span>De: <strong>{quote.services.find((service) => service.type === 'flight' || service.type === 'transport')?.origin || 'Origen no registrado'}</strong></span><span>A: <strong>{quote.destination}</strong></span></div>
 
       <DocumentServices services={quote.services} />
 
@@ -72,10 +71,9 @@ export function QuoteDocumentPage() {
 
       <section className="contract-important print-block"><h3>Puntos importantes</h3><ul><li><strong>Confirmar información:</strong> ruta, aerolínea, horarios, régimen de hotel, tipo de habitación y demás información del paquete.</li><li><strong>Datos personales:</strong> proporcionar datos verídicos y cotejar nombres y fechas de nacimiento con la identificación presentada.</li><li><strong>Información errónea:</strong> puede generar modificaciones, incrementos de tarifa, penalidades o pérdida del servicio.</li><li><strong>Eventualidades:</strong> deben reportarse de inmediato mediante los números de emergencia; la agencia se exime de eventualidades no reportadas en tiempo y forma.</li></ul></section>
 
-      <section className="contract-payments print-block"><h3>Plan de pagos</h3><div className="contract-payment-grid">{quote.paymentSchedule.map((item) => <div key={item.id}><span>■ &nbsp;{installmentNames[item.installmentNumber - 1] ?? `PAGO ${item.installmentNumber}`}: {formatDate(item.dueDate)}</span><strong>{formatCurrency(item.amount)}</strong><small>{paymentStatuses[item.status]}</small></div>)}</div></section>
 
       <section className="contract-signature print-block"><div><strong>{quote.holderName}</strong><span>Acepto los términos y condiciones</span></div></section>
-      <footer className="document-footer"><span>+MundoTravel · Documento de viaje</span><span>{quote.folio}</span><span>1 / 1</span></footer>
+      <footer className="document-footer"><span>Más Mundo Travel · Documento de viaje</span><span>{quote.folio}</span><span>1 / 1</span></footer>
     </article>
   </div>
 }

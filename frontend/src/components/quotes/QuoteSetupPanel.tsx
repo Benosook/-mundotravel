@@ -8,6 +8,7 @@ type Props = {
   value: QuoteGeneralInfoValue
   errors: QuoteGeneralInfoErrors
   clients: Client[]
+  sellerName: string
   passengers: Passenger[]
   onChange: (field: keyof QuoteGeneralInfoValue, value: string) => void
   onPassengersChange: (passengers: Passenger[]) => void
@@ -16,7 +17,7 @@ type Props = {
 
 const fieldClass = 'mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-100 sm:text-sm'
 
-export function QuoteSetupPanel({ value, errors, clients, passengers, onChange, onPassengersChange, onNewClient }: Props) {
+export function QuoteSetupPanel({ value, errors, clients, sellerName, passengers, onChange, onPassengersChange, onNewClient }: Props) {
   const activeClients = clients.filter((client) => client.status === 'active')
   const selectedClient = activeClients.find((client) => client.id === value.holder)
   const [holderQuery, setHolderQuery] = useState(selectedClient?.fullName ?? '')
@@ -38,6 +39,7 @@ export function QuoteSetupPanel({ value, errors, clients, passengers, onChange, 
     </div>
 
     <div className="space-y-5 p-4 sm:p-5">
+      <div><p className="m-0 text-xs font-semibold text-slate-600">Vendedora</p><p className="mb-0 mt-1 text-sm font-medium text-slate-900">{sellerName}</p><p className="mb-0 mt-1 text-xs text-slate-500">Se registra automáticamente con la cuenta que crea la cotización.</p></div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(13rem,.7fr)_minmax(0,1.3fr)]">
         <label className="text-xs font-semibold text-slate-600">Fecha límite de pago
           <input type="date" value={value.paymentLimitDate} onChange={(event) => onChange('paymentLimitDate', event.target.value)} className={fieldClass} />

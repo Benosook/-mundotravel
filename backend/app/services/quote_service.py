@@ -7,6 +7,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.models.branch import Branch
+from app.models.flight_service import FlightService
+from app.models.transport_service import TransportService
 from app.models.client import Client
 from app.models.quote import Quote, QuoteStatus
 from app.models.user import User
@@ -28,8 +30,7 @@ def _generate_folio(db: Session) -> str:
     # A PostgreSQL sequence is concurrency-safe; unlike COUNT(), each request gets a unique value.
     return db.execute(
         text(
-            "SELECT 'MT-' || to_char(CURRENT_DATE, 'YYYY') || '-' || "
-            "lpad(nextval('quote_folio_seq')::text, 6, '0')"
+            "SELECT lpad(n::text, greatest(3, length(n::text)), '0') FROM (SELECT nextval('quote_folio_seq') AS n) seq"
         )
     ).scalar_one()
 
@@ -102,12 +103,12 @@ def list_quotes(
     statement: Select[tuple[Quote]] = (
         select(Quote)
         .join(Quote.client)
-        .options(joinedload(Quote.client), joinedload(Quote.seller), joinedload(Quote.branch))
+        .options(joinedload(Quote.client), joinedload(Quote.seller), joinedload(Quote.branch), selectinload(Quote.flight_services), selectinload(Quote.transport_services))
     )
     if search and (term := search.strip()):
         pattern = f"%{term}%"
         statement = statement.where(
-            or_(Quote.folio.ilike(pattern), Client.first_name.ilike(pattern), Client.last_name.ilike(pattern))
+            or_(Quote.folio.ilike(pattern), Client.first_name.ilike(pattern), Client.last_name.ilike(pattern), Quote.flight_services.any(FlightService.destination.ilike(pattern)), Quote.transport_services.any(TransportService.destination.ilike(pattern)))
         )
     if status is not None:
         statement = statement.where(Quote.status == status)
