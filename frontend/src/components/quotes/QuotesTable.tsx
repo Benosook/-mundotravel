@@ -39,13 +39,13 @@ export function QuotesTable({ quotes, onClearFilters }: QuotesTableProps) {
               <th className="px-4 py-3">Fechas</th>
               <th className="px-4 py-3 text-right">Precio público</th><th className="px-4 py-3 text-right">Abonado</th>
               <th className="px-4 py-3 text-right">Saldo</th><th className="px-4 py-3">Estado</th>
-              <th className="px-5 py-3 text-right">Acciones</th>
+              <th className="sticky right-0 z-10 bg-slate-50 px-5 py-3 text-right shadow-[-4px_0_8px_-6px_rgba(15,23,42,0.25)]">Acciones</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {quotes.map((quote) => {
               return (
-                <tr key={quote.id} className="hover:bg-slate-50/80">
+                <tr key={quote.id} className="group hover:bg-slate-50/80">
                   <td className="whitespace-nowrap px-5 py-4 font-semibold text-blue-700">{quote.folio}</td>
                   <td className="whitespace-nowrap px-4 py-4 font-medium text-slate-800">{quote.clientName}</td>
                   <td className="whitespace-nowrap px-4 py-4 text-slate-600">{quote.destination}</td>
@@ -55,7 +55,7 @@ export function QuotesTable({ quotes, onClearFilters }: QuotesTableProps) {
                   <td className="whitespace-nowrap px-4 py-4 text-right text-slate-600">{formatCurrency(quote.totalPaid)}</td>
                   <td className="whitespace-nowrap px-4 py-4 text-right font-semibold text-slate-800">{formatCurrency(quote.remainingBalance)}</td>
                   <td className="px-4 py-4"><QuoteStatusBadge status={quote.status} /></td>
-                  <td className="px-5 py-4 text-right">
+                  <td className="sticky right-0 z-10 bg-white px-5 py-4 text-right shadow-[-4px_0_8px_-6px_rgba(15,23,42,0.25)] group-hover:bg-slate-50">
                     <Link to={`/cotizaciones/${quote.id}`} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50">
                       Ver detalle <ArrowRight size={14} aria-hidden="true" />
                     </Link>
